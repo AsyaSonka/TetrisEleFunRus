@@ -3,13 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | TetrisEleFunURP2020</title>
+    <title> TetrisEleFunURP2020</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-  //---USER's code#1
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
-    //----end user's code
+
+    <!-- 1. Load @vkontakte/vk-bridge and initialize immediately -->
+  <script type="module">
+    import bridge from 'https://cdn.jsdelivr.net/npm/@vkontakte/vk-bridge@3.0.2/+esm';
+
+    // Make bridge globally available for your other scripts
+    window.vkBridge = bridge;
+
+    // Tell VK that the Mini App has started
+    bridge.send('VKWebAppInit')
+      .then((data) => {
+        console.log('VK Bridge initialized:', data);
+      })
+      .catch((error) => {
+        console.error('VK Bridge init error:', error);
+      });
+  </
 
     </head>
   <body>
