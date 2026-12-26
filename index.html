@@ -109,9 +109,11 @@
       document.body.appendChild(script);
          //----USER'S code#2
         //VK Bridge functions
-        function _VKInitBridgeM() {
+      console.log("vk bridge initialized");
+      vkBridge.send("VKWebAppInit", {});//init VK API
+      function _VKInitBridgeM() {
             vkBridge.send("VKWebAppInit", {});//init VK API
-        }
+      }
     </script>
   </body>
 </html>
